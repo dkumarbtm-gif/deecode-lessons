@@ -3,14 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="description" content="Lessons and lectures published from DeeCode." />
-    <link rel="icon" href="./favicon.svg" />
-    <title>DeeCode lessons</title>
-    <script type="module" crossorigin src="./assets/site-DJJDJTex.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/site-DnIFPyoK.css">
+    <meta name="description" content="DeeCode: free courses to become a Forward Deployed Engineer or a Full Stack Developer." />
+    <title>DeeCode</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        const t = localStorage.getItem("fde-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <script>
+      // If the app's code can't load (a publish replaced it, or the connection dropped), say so instead of a blank page.
+      (function () {
+        function fail(text) {
+          var box = document.getElementById("boot");
+          if (!box) {
+            // Not parsed yet: try again once the page is. Gone after that: the app is running, nothing to do.
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { fail(text); });
+            return;
+          }
+          document.getElementById("boot-text").textContent = text;
+          if (!box.querySelector("button")) {
+            var b = document.createElement("button");
+            b.textContent = "Retry";
+            b.onclick = function () { location.reload(); };
+            box.appendChild(b);
+          }
+        }
+        window.addEventListener("error", function (e) {
+          var t = e.target;
+          if (t && t.tagName === "SCRIPT") fail("The course couldn't be loaded. Try again in a minute.");
+        }, true);
+        setTimeout(function () { fail("This is taking longer than usual. Check your connection, or try again."); }, 20000);
+      })();
+    </script>
+    <style>html[data-theme=dark]{color:#fff;background:#000}html[data-theme=light]{color:#111;background:#fff}#boot{text-align:center;flex-direction:column;justify-content:center;align-items:center;gap:16px;min-height:100vh;padding:24px;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:flex}#boot .mark{background:#e8202a;border-radius:14px;justify-content:center;align-items:center;width:52px;height:52px;display:flex;box-shadow:0 8px 28px -8px #e8202abf}#boot p{opacity:.75;margin:0}#boot button{color:#fff;height:40px;font:inherit;cursor:pointer;background:#e3202a;border:0;border-radius:8px;padding:0 20px;font-weight:600}</style>
+    <script type="module" crossorigin src="./assets/site-BrChiXs4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/site-oeuSjBtc.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot" role="status">
+        <div class="mark"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M12 10 H48 A40 40 0 0 1 48 90 H12 Z M33 31 L45.5 31 L60.5 50 L45.5 69 L33 69 L48 50 Z" /></svg></div>
+        <p id="boot-text">Loading DeeCode…</p>
+      </div>
+    </div>
   </body>
 </html>
